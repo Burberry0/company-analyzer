@@ -1,170 +1,141 @@
-# 🔗 ProfileStrap
+# Company Analyzer
 
-**AI-Powered Website Analysis & Content Scraping Tool**
+A powerful Python tool that automatically analyzes any company's website to generate comprehensive business profiles for meeting preparation and competitive research.
 
-ProfileStrap is a sophisticated Python tool that automatically scrapes websites, extracts links, and generates comprehensive business summaries using AI. Perfect for market research, competitive analysis, and business intelligence gathering.
+## 🚀 Features
 
-## ✨ Features
+- **Universal Compatibility**: Works with any company website
+- **Auto-Discovery**: Intelligently finds important pages (about, services, contact, work, team, etc.)
+- **AI-Powered Analysis**: Uses OpenAI GPT to generate meeting-ready business insights
+- **Flexible Usage**: Command-line interface and programmatic API
+- **Smart Content Extraction**: Cleans and processes website content automatically
+- **Multiple Output Formats**: Console output, text files, and structured data
 
-### 🌐 **Web Scraping & Analysis**
-- **Intelligent Link Extraction** - Automatically discovers all links, images, and resources
-- **Content Scraping** - Extracts clean, readable text from web pages
-- **Link Categorization** - Organizes links into internal, external, images, and other types
-- **Organization Filtering** - Focuses on company-specific content while excluding social media
+## 📋 Quick Start
 
-### 🤖 **AI-Powered Summarization**
-- **OpenAI Integration** - Uses GPT-4o-mini for intelligent content analysis
-- **Business Intelligence** - Generates comprehensive company experience summaries
-- **Smart Fallbacks** - Manual summary generation if AI is unavailable
-- **Structured Analysis** - Covers company overview, services, approach, and more
-
-### 🛠️ **Technical Capabilities**
-- **Professional Logging** - Comprehensive logging with different levels
-- **Error Handling** - Robust error handling with graceful fallbacks
-- **Type Safety** - Full Python type hints for better code quality
-- **Modular Design** - Clean, maintainable, and extensible architecture
-
-## 🚀 Quick Start
-
-### 1. **Installation**
+### Installation
 ```bash
-# Clone the repository
-git clone https://github.com/yourusername/profilestrap.git
-cd profilestrap
-
-# Install dependencies
+git clone https://github.com/Burberry0/company-analyzer.git
+cd company-analyzer
 pip install -r requirements.txt
 ```
 
-### 2. **Configuration**
+### Basic Usage
 ```bash
-# Create .env file with your OpenAI API key
-echo "OPENAI_API_KEY=your_api_key_here" > .env
+# Analyze any company with AI summary
+python generate_summary.py https://stripe.com
+
+# Quick content preview
+python show_content.py https://openai.com --pages 3
+
+# Link analysis only
+python main.py https://github.com
 ```
 
-### 3. **Basic Usage**
+### Programmatic Usage
 ```python
-from main import scrape_organization_pages, generate_experience_summary
+from main import analyze_company
 
-# Scrape a company's website
-content = scrape_organization_pages('https://example.com')
-
-# Generate AI-powered summary
-summary = generate_experience_summary(content)
+# Complete analysis
+summary = analyze_company(
+    url="https://company.com",
+    max_pages=6,
+    use_ai=True
+)
 print(summary)
 ```
 
-### 4. **Command Line Usage**
+## 🎯 Use Cases
+
+- **Pre-meeting Research**: Understand prospects before business calls
+- **Competitive Analysis**: Research competitors and market players
+- **Due Diligence**: Analyze potential partners or acquisition targets
+- **Market Research**: Understand industry players and trends
+- **Sales Preparation**: Get insights for prospect qualification
+
+## 📊 What It Analyzes
+
+The tool automatically discovers and analyzes:
+
+- **About/Company pages** - Mission, vision, history
+- **Services/Solutions** - What the company offers
+- **Contact information** - How to reach them
+- **Work/Portfolio** - Past projects and clients
+- **Team/Leadership** - Key people and structure
+- **Approach/Methodology** - How they work
+- **Blog/News** - Recent updates and insights
+
+## 🤖 AI-Powered Insights
+
+Generates comprehensive profiles covering:
+1. Company Overview & Mission
+2. Years of Experience & Track Record
+3. Core Services & Expertise
+4. Technology Stack & Approach
+5. Target Market & Clientele
+6. Notable Projects & Portfolio
+7. Business Philosophy & Methodology
+8. Geographic Presence & Team Structure
+9. Key Differentiators & Competitive Advantages
+10. Recent News & Updates
+
+## ⚙️ Configuration
+
+### OpenAI API (Optional)
+Create a `.env` file for AI-powered summaries:
 ```bash
-# Analyze links from a website
-python main.py
-
-# Generate comprehensive business summary
-python generate_summary.py
-
-# Test link extraction
-python test_links.py
+echo "OPENAI_API_KEY=your_key_here" > .env
 ```
 
-## 📋 Requirements
+### Command Line Options
+```bash
+# Full analysis with custom options
+python generate_summary.py https://company.com --pages 5 --output analysis.txt
 
-- **Python 3.8+**
-- **OpenAI API Key** (for AI summarization)
-- **Internet Connection** (for web scraping)
+# Skip AI for manual summary
+python generate_summary.py https://company.com --no-ai
 
-### Dependencies
-```
-requests>=2.25.0
-beautifulsoup4>=4.9.0
-openai>=1.0.0
-python-dotenv>=0.19.0
+# Show help
+python generate_summary.py --help
 ```
 
-## 🔧 Configuration
+## 📁 Project Structure
 
-### Environment Variables
-Create a `.env` file in your project root:
-
-```env
-OPENAI_API_KEY=sk-your-openai-api-key-here
+```
+company-analyzer/
+├── main.py                 # Core functionality
+├── generate_summary.py     # Full analysis tool
+├── show_content.py         # Content preview tool
+├── example_variable_url.py # Usage examples
+├── USAGE.md               # Detailed documentation
+├── requirements.txt       # Dependencies
+└── *.txt                 # Generated profiles
 ```
 
-### Customization
-Modify constants in `main.py`:
-```python
-SOCIAL_PLATFORMS = {'facebook.com', 'instagram.com', ...}
-IMAGE_EXTENSIONS = {'.png', '.jpg', '.jpeg', ...}
-DEFAULT_TIMEOUT = 15
-MAX_CONTENT_LENGTH = 8000
-```
+## 🔧 Dependencies
 
-## 📊 Example Output
+- `requests` - HTTP requests and web scraping
+- `beautifulsoup4` - HTML parsing and content extraction
+- `openai` - AI-powered analysis (optional)
+- `python-dotenv` - Environment variable management
 
-### Link Analysis
-```
-📊 Link Analysis Results:
-  🏠 Internal links: 23
-  🌐 External links: 10
-  🖼️  Images: 48
-  📄 Other: 0
-```
+## 📖 Documentation
 
-### AI-Generated Summary
-```
-### Comprehensive Summary of Eight Bit Studios
-
-#### 1. Company Overview & Mission
-Eight Bit Studios is a specialized design and development firm focused on creating AI-driven applications for founders...
-
-#### 2. Years of Experience & Track Record
-Founded in 2009, Eight Bit Studios boasts over a decade of experience in the mobile and web app development space...
-```
-
-## 🏗️ Architecture
-
-### Core Modules
-- **`main.py`** - Main application with all core functionality
-- **`generate_summary.py`** - AI summary generation script
-- **`test_links.py`** - Link testing and validation script
-- **`show_content.py`** - Content preview and analysis script
-
-### Key Functions
-- **`fetch_links()`** - Web scraping and link extraction
-- **`scrape_organization_pages()`** - Multi-page content scraping
-- **`generate_experience_summary()`** - AI-powered business analysis
-- **`categorize_links()`** - Intelligent link organization
-
-## 🔒 Security & Privacy
-
-- **API Key Protection** - Uses environment variables for sensitive data
-- **Git Ignore** - Prevents accidental commit of sensitive files
-- **Rate Limiting** - Respectful web scraping with configurable timeouts
-- **User Agent** - Professional headers to avoid blocking
+See [USAGE.md](USAGE.md) for comprehensive documentation and examples.
 
 ## 🤝 Contributing
 
-1. Fork the repository
-2. Create a feature branch (`git checkout -b feature/amazing-feature`)
-3. Commit your changes (`git commit -m 'Add amazing feature'`)
-4. Push to the branch (`git push origin feature/amazing-feature`)
-5. Open a Pull Request
+Contributions are welcome! Please feel free to submit a Pull Request.
 
-## 📝 License
+## 📄 License
 
 This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
 
-## 🙏 Acknowledgments
+## 🔗 Links
 
-- **OpenAI** - For providing the AI summarization capabilities
-- **BeautifulSoup** - For robust HTML parsing
-- **Requests** - For reliable HTTP operations
-
-## 📞 Support
-
-- **Issues**: [GitHub Issues](https://github.com/yourusername/profilestrap/issues)
-- **Discussions**: [GitHub Discussions](https://github.com/yourusername/profilestrap/discussions)
-- **Wiki**: [Project Wiki](https://github.com/yourusername/profilestrap/wiki)
+- **Repository**: https://github.com/Burberry0/company-analyzer
+- **Issues**: https://github.com/Burberry0/company-analyzer/issues
 
 ---
 
-**Made with ❤️ for business intelligence and market research** 
+**Transform hours of manual research into minutes of automated analysis!**
